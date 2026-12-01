@@ -9,7 +9,7 @@ function setup() {
 
 
 function draw() {
-  background(51);
+  background(0);
   
   for (let s of systems) {
     s.addParticle();
