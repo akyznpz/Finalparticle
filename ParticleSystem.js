@@ -1,34 +1,17 @@
+// 빛 입자 풀 — 스폰/갱신/렌더를 관리한다.
 class ParticleSystem {
-  constructor(position) {
-    this.origin = position.copy();
+  constructor(count) {
     this.particles = [];
-  }
-
-  
-  addParticle() {
-    if (frameCount%5 == 0) {
-      this.particles.push(new Particle(this.origin));
-    }
-  }
-  
-  
-  add(aForce) {
-    // applyForce for all particles
-    for (let p of this.particles) {
-      p.applyForce(aForce);
+    for (let i = 0; i < count; i++) {
+      this.particles.push(new Particle());
     }
   }
 
-  
   run() {
-    for (let i = this.particles.length - 1; i >= 0; i--) {
-      let p = this.particles[i];
-      p.run();
-      
-      
-      if (p.isDead()) {
-        this.particles.splice(i, 1);
-      }
+    for (let i = 0; i < this.particles.length; i++) {
+      const p = this.particles[i];
+      p.update();
+      p.display();
     }
   }
 }
